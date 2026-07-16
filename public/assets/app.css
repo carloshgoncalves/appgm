@@ -243,8 +243,8 @@ legend { padding: 0; color: #45545a; font-size: .77rem; font-weight: 800; }
     .topbar { height: 72px; padding: 0 14px; }
     .page-heading p { display: none; }
     .page-heading h1 { font-size: 1rem; }
-    .topbar-actions .button span { display: none; }
-    .topbar-actions .button { width: 38px; padding: 0; }
+    .topbar-actions .button { width: 38px; padding: 0; font-size: 0; }
+    .topbar-actions .button svg { width: 18px; height: 18px; }
     .page-content { padding: 16px 12px 32px; }
     .stats-grid, .project-grid, .form-grid.two, .form-grid.three { grid-template-columns: 1fr; }
     .metric { min-height: 82px; }

@@ -49,7 +49,7 @@ $viewData = is_array($viewData ?? null) ? $viewData : [];
             <div class="page-heading"><p>GM - Gestao de Menus</p><h1><?= gm_e($pageTitle) ?></h1></div>
             <div class="topbar-actions">
                 <?php if (($view ?? '') !== 'project-form'): ?>
-                    <a class="button secondary" href="<?= gm_e(gm_url(['page' => 'project-form'])) ?>"><i data-lucide="folder-plus"></i>Novo projeto</a>
+                    <a class="button secondary" href="<?= gm_e(gm_url(['page' => 'project-form'])) ?>" title="Novo projeto"><i data-lucide="folder-plus"></i>Novo projeto</a>
                 <?php endif; ?>
             </div>
         </header>

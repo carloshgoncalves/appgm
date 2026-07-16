@@ -46,6 +46,13 @@ $project = $projects->save([
 ]);
 
 $rows = cMenu::getMenus(false);
+foreach ($rows as &$row) {
+    if ((int) $row['id'] === 10) {
+        $row['status'] = 'Inativo';
+        $row['descricao'] = 'Cadastro substituido pelo GM - Gestao de Menus.';
+    }
+}
+unset($row);
 (new MenuRepository())->importLegacy((string) $project['id'], $rows);
 
 echo 'Projeto: '.$project['name'].PHP_EOL;

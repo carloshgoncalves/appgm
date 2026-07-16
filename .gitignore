@@ -1,8 +1,8 @@
-/config/app.php
-/data/*.json
-!.gitignore
-!*.example.json
-
-.DS_Store
-Thumbs.db
-*.log
+/data/*
+!/data/.htaccess
+!/data/menus/
+!/data/history/
+/data/menus/*
+/data/history/*
+!/data/menus/.gitkeep
+!/data/history/.gitkeep

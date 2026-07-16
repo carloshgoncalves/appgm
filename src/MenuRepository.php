@@ -275,8 +275,6 @@ final class MenuRepository
         $document = $this->document((string) $project['id']);
         if ($incrementVersion) {
             $document['version']++;
-            $document['updated_at'] = date(DATE_ATOM);
-            $this->saveDocument((string) $project['id'], $document);
         }
 
         $flat = [];
@@ -309,6 +307,17 @@ final class MenuRepository
             'checksum' => 'sha256:'.$checksum,
             'items' => $items,
         ];
+    }
+
+    public function commitVersion(string $projectId, int $version): void
+    {
+        $document = $this->document($projectId);
+        if ($version < (int) $document['version']) {
+            throw new RuntimeException('A versao publicada e anterior a versao registrada.');
+        }
+        $document['version'] = $version;
+        $document['updated_at'] = date(DATE_ATOM);
+        $this->saveDocument($projectId, $document);
     }
 
     public function countByProject(string $projectId): int

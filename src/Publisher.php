@@ -24,6 +24,7 @@ final class Publisher
         $content = $this->encode($build);
         $target = rtrim((string) $project['local_directory'], DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.gm_config('menu_filename', 'menu.bin');
         $this->writeTarget($target, $content);
+        $this->menus->commitVersion((string) $project['id'], (int) $build['version']);
         $this->archive($project, $build);
         $this->projects->markPublished((string) $project['id'], 'local', (string) $build['checksum']);
 
@@ -63,6 +64,7 @@ final class Publisher
             ftp_close($ftp);
         }
 
+        $this->menus->commitVersion((string) $project['id'], (int) $build['version']);
         $this->archive($project, $build);
         $this->projects->markPublished((string) $project['id'], 'remote', (string) $build['checksum']);
 
