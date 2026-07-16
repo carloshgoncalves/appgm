@@ -1,0 +1,1 @@
+<div class="empty-state error-state"><i data-lucide="circle-alert"></i><h2>Nao foi possivel abrir esta pagina</h2><p><?= gm_e($viewData['message']) ?></p><a class="button primary" href="<?= gm_e(gm_url()) ?>">Voltar ao inicio</a></div>

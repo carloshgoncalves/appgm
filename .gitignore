@@ -1,0 +1,8 @@
+/config/app.php
+/data/*.json
+!.gitignore
+!*.example.json
+
+.DS_Store
+Thumbs.db
+*.log
